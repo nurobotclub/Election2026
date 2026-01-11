@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Election - NU Robot Club</title>
+    <link rel="icon" type="image/x-icon" href="https://scontent.fbkk3-1.fna.fbcdn.net/v/t39.30808-6/292011119_516571030264618_5741172803832096822_n.png?stp=dst-jpg_tt6&_nc_cat=108&_nc_cb=99be929b-f3b7c874&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeE_AaM5Cp86WRnlfo_DIPMX6J-bclHQNgnon5tyUdA2CQi6dbKAdb-RtEzlY1LcHEA1QOgrThr05YyGUQOSg6p6&_nc_ohc=wRLAP2hW8WsQ7kNvwGba8LI&_nc_oc=AdkiBRme1WWdFa-P84ye2aAFJZCrzVxJrfpvujxdI4PmrjckrgrvjA9vwVb_EKwMSJM&_nc_zt=23&_nc_ht=scontent.fbkk3-1.fna&_nc_gid=qvwZikT109b4tuc0bU_UaA&oh=00_AfrWak9yf9F_k54Rm9iiOuhIbx84Ib0gnb_zPkukZAzCRQ&oe=69696F10">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #f89f60 0%, #dd7514 50%, #ea6405 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: 'NU ROBOT CLUB';
+            position: absolute;
+            font-size: 8em;
+            font-weight: bold;
+            color: rgba(255,255,255,0.1);
+            text-align: center;
+            line-height: 1.5;
+            white-space: nowrap;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        .hero-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .team-logo {
+            width: 20px;
+            height: 20px;
+            display: inline-block
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        h1 {
+            font-size: 4em;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 1.6em;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .slogan {
+            font-size: 1.8em;
+            color: #fff;
+            font-weight: bold;
+            padding: 15px 30px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            display: inline-block;
+        }
+
+        .team-showcase {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 40px auto 0;
+            height: 700px;
+            overflow: hidden;
+        }
+
+        .team-showcase::-webkit-scrollbar {
+            display: none;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            transition: all 0.5s ease;
+            border: 3px solid white;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transform: translateX(100%);
+        }
+
+        .member-card.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .member-card.prev {
+            opacity: 0;
+            transform: translateX(-100%);
+        }
+
+        .member-card:hover {
+            border-color: #fef2f2;
+            box-shadow: 0 20px 50px rgba(233, 126, 4, 0.4);
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        .member-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #ffffff 0%, #f16e0a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .member-image::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .member-info {
+            padding: 30px;
+        }
+
+        .member-info h3 {
+            color: #000000;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .position {
+            color: #000000;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .member-info p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .skills {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: white;
+            color: #ec6708;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            background: #f9fafb;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            
+
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: #dc2626;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .vision-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid #dc2626;
+        }
+
+        .vision-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(220,38,38,0.3);
+        }
+
+        .vision-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .vision-card h3 {
+            color: #dc2626;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .vision-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .contact {
+            text-align: center;
+            background: linear-gradient(135deg, #262626 0%, #180c0c 100%);
+            color: white;
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            padding: 20px 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item a {
+            color: #ffffff;
+            text-decoration:none
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .subtitle {
+                font-size: 1.2em;
+            }
+
+            .slogan {
+                font-size: 1.3em;
+            }
+
+            .team-logo {
+                font-size: 3.5em;
+            }
+
+            .member-card {
+                min-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-header">
+                <div class="team-logo">
+                    <!-- ⚪🔴 -->
+                    <!-- <img src="https://scontent.fbkk3-1.fna.fbcdn.net/v/t39.30808-6/292011119_516571030264618_5741172803832096822_n.png?stp=dst-jpg_tt6&_nc_cat=108&_nc_cb=99be929b-f3b7c874&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeE_AaM5Cp86WRnlfo_DIPMX6J-bclHQNgnon5tyUdA2CQi6dbKAdb-RtEzlY1LcHEA1QOgrThr05YyGUQOSg6p6&_nc_ohc=wRLAP2hW8WsQ7kNvwGba8LI&_nc_oc=AdkiBRme1WWdFa-P84ye2aAFJZCrzVxJrfpvujxdI4PmrjckrgrvjA9vwVb_EKwMSJM&_nc_zt=23&_nc_ht=scontent.fbkk3-1.fna&_nc_gid=qvwZikT109b4tuc0bU_UaA&oh=00_AfrWak9yf9F_k54Rm9iiOuhIbx84Ib0gnb_zPkukZAzCRQ&oe=69696F10" alt=""> -->
+                </div>
+                <h1>NU ROBOT CLUB</h1>
+                <p class="subtitle">Introducing the Candidates for the 2026 Club Presidential Election</p>
+                <div class="slogan">ร่วมกันสร้างอนาคตแห่งหุ่นยนต์และเทคโนโลยี</div>
+            </div>
+
+            <div class="team-showcase" id="teamShowcase">
+                <div class="member-card active">
+                    <div class="member-image">👨‍💻</div>
+                    <div class="member-info">
+                        <h3>ปุณณัตถ์ พรมเลิศ</h3>
+                        <span class="position">เลือกเบอร์ 1</span>
+                        <!-- <p><strong>ชั้นปี:</strong> [ระบุชั้นปี]</p> -->
+                        <p><strong>ประสบการณ์:</strong> สมาชิกชมรมหุ่นยนต์มา 3 ปี ผ่านการเป็นหัวหน้าโปรเจกต์และเข้าร่วมการแข่งขันระดับชาติ</p>
+                        <!-- <p><strong>วิสัยทัศน์:</strong> มุ่งมั่นพัฒนาชมรมให้เป็นศูนย์กลางการเรียนรู้ด้านหุ่นยนต์และนวัตกรรม</p> -->
+                        <!-- <div class="skills">
+                            <span class="skill-tag">Leadership</span>
+                            <span class="skill-tag">Robotics</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">C++</span>
+                        </div> -->
+                    </div>
+                </div>
+
+                <div class="member-card">
+                    <div class="member-image">👩‍💻</div>
+                    <div class="member-info">
+                        <h3>เหมหงษ์ จำปานวน</h3>
+                        <span class="position">เลือกเบอร์ 2</span>
+                        <!-- <p><strong>ชั้นปี:</strong> [ระบุชั้นปี]</p> -->
+                        <p><strong>ประสบการณ์:</strong> ผู้เชี่ยวชาญด้านการพัฒนา Hardware และ Electronics มีประสบการณ์ออกแบบวงจร PCB</p>
+                        <!-- <p><strong>จุดแข็ง:</strong> การพัฒนาระบบ Embedded และการแก้ปัญหาทางเทคนิค</p> -->
+                        <!-- <div class="skills">
+                            <span class="skill-tag">Electronics</span>
+                            <span class="skill-tag">Arduino</span>
+                            <span class="skill-tag">CAD</span>
+                            <span class="skill-tag">IoT</span>
+                        </div> -->
+                    </div>
+                </div>
+
+                <div class="member-card">
+                    <div class="member-image">👨‍🔬</div>
+                    <div class="member-info">
+                        <h3>นพกร กันทากาศ</h3>
+                        <span class="position">เลือกเบอร์ 3</span>
+                        <!-- <p><strong>ชั้นปี:</strong> [ระบุชั้นปี]</p> -->
+                        <p><strong>ประสบการณ์:</strong> ผู้เชี่ยวชาญด้าน AI และ Machine Learning เคยเป็นวิทยากรสอนเวิร์คช็อป</p>
+                        <!-- <p><strong>จุดแข็ง:</strong> การถ่ายทอดความรู้และพัฒนาหลักสูตรการเรียนรู้</p> -->
+                        <!-- <div class="skills">
+                            <span class="skill-tag">AI/ML</span>
+                            <span class="skill-tag">Teaching</span>
+                            <span class="skill-tag">TensorFlow</span>
+                            <span class="skill-tag">Research</span>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-dots">
+                <div class="dot active" onclick="goToSlide(0)"></div>
+                <div class="dot" onclick="goToSlide(1)"></div>
+                <div class="dot" onclick="goToSlide(2)"></div>
+            </div>
+
+            <div class="cta-section">
+                <a href="#" class="cta-button">VOTE NOW</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Carousel functionality
+        const cards = document.querySelectorAll('.member-card');
+        const dots = document.querySelectorAll('.dot');
+        let currentIndex = 0;
+        let autoScrollInterval;
+
+        function showSlide(index) {
+            // Remove all active classes
+            cards.forEach(card => {
+                card.classList.remove('active', 'prev');
+            });
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+            });
+
+            // Add active class to current slide
+            cards[index].classList.add('active');
+            dots[index].classList.add('active');
+
+            // Add prev class to previous slide
+            if (index > 0) {
+                cards[index - 1].classList.add('prev');
+            } else {
+                cards[cards.length - 1].classList.add('prev');
+            }
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % cards.length;
+            showSlide(currentIndex);
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            showSlide(currentIndex);
+            stopAutoScroll();
+            startAutoScroll();
+        }
+
+        function startAutoScroll() {
+            autoScrollInterval = setInterval(nextSlide, 3000);
+        }
+
+        function stopAutoScroll() {
+            clearInterval(autoScrollInterval);
+        }
+
+        // Start auto-scroll
+        startAutoScroll();
+
+        // Pause on hover
+        const showcase = document.getElementById('teamShowcase');
+        showcase.addEventListener('mouseenter', stopAutoScroll);
+        showcase.addEventListener('mouseleave', startAutoScroll);
+    </script>
+
+    <!-- <div class="section" id="vision">
+        <div class="container">
+            <h2>นโยบายและวิสัยทัศน์ ทีมขาวแดง</h2>
+            <div class="vision-grid">
+                <div class="vision-card">
+                    <div class="vision-icon">💡</div>
+                    <h3>ส่งเสริมนวัตกรรม</h3>
+                    <p>จัดเวิร์คช็อปและการฝึกอบรมเทคโนโลยีใหม่ๆ เช่น AI, Machine Learning, IoT และ Robotics เพื่อพัฒนาทักษะสมาชิกให้ทันสมัยอยู่เสมอ</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">🏆</div>
+                    <h3>เข้าร่วมการแข่งขัน</h3>
+                    <p>สนับสนุนและเตรียมทีมเข้าร่วมการแข่งขันหุ่นยนต์ระดับชาติและนานาชาติ เพื่อยกระดับความสามารถและสร้างชื่อเสียงให้ชมรม</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">🤝</div>
+                    <h3>สร้างเครือข่าย</h3>
+                    <p>เชื่อมโยงกับองค์กรและบริษัทชั้นนำด้านเทคโนโลยี เปิดโอกาสฝึกงานและพัฒนาอาชีพให้กับสมาชิกทุกคน</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">🔧</div>
+                    <h3>พัฒนาอุปกรณ์</h3>
+                    <p>จัดหาและพัฒนาอุปกรณ์ห้องปฏิบัติการให้ทันสมัยครบครัน พร้อมเครื่องมือและชิ้นส่วนที่จำเป็นสำหรับการเรียนรู้</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">📚</div>
+                    <h3>แลกเปลี่ยนความรู้</h3>
+                    <p>จัดกิจกรรม Knowledge Sharing ระหว่างรุ่นพี่-รุ่นน้อง และสร้างคลังความรู้ออนไลน์สำหรับสมาชิก</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">🌟</div>
+                    <h3>โปรเจกต์เพื่อสังคม</h3>
+                    <p>พัฒนาโปรเจกต์หุ่นยนต์และเทคโนโลยีเพื่อสังคม นำความรู้ไปใช้แก้ปัญหาและพัฒนาชุมชน</p>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <div class="section contact">
+        <div class="container">
+            <h2>ติดตามข้อมลเพิ่มเติม <br> <p style="font-size: 1em; margin-bottom: 5px;">ร่วมกันสร้างอนาคตแห่งหุ่นยนต์และเทคโนโลยี</p></h2>
+            <!-- <p style="font-size: 1.3em; margin-bottom: 5px;">ร่วมกันสร้างอนาคตแห่งหุ่นยนต์และเทคโนโลยี</p> -->
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Instagram</h3>
+                    <a href="https://www.instagram.com/nurobotclub_official/"><p>Instagram : nurobotclub_official</p></a>
+                </div>
+                <div class="contact-item">
+                    <h3>Facebook</h3>
+                    <a href="https://web.facebook.com/nurobot"><p>Facebook : Robot_NU</p></a>
+                </div>
+                <!-- <div class="cta-section">
+                    <a href="#" class="cta-button">Facebook</a>
+                </div>
+                <div class="cta-section">
+                    <a href="#" class="cta-button">Instagram</a>
+                </div> -->
+            </div>
+            <p style="margin-top: 50px; font-size: 1.5em; font-weight: bold;"></p>
+        </div>
+    </div>
+</body>
+</html>
